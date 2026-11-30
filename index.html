@@ -1013,7 +1013,7 @@ function datosInformeGeneros() {
   const hall = [];
   if (nNeg) hall.push(['Existencias negativas (' + nNeg + ' insumo' + (nNeg > 1 ? 's' : '') + ')', '−$ ' + _igPesos(Math.abs(neg)), 'Conciliar el kárdex y registrar las entradas que faltan' + (peorNeg ? ` (ej.: ${_igFrase(peorNeg.nombre)}, ${String(peorNeg.q).replace('.', ',').replace('-', '−')})` : '') + '.']);
   if (crit.length) hall.push(['Faltantes críticos (< 1 día): ' + _igLista(crit.map(t => t.corto.toLowerCase())), `$ ${_igM(critDia)} M/día (${_igPct(total60 ? critDia * IG_VENTANA / total60 : 0)} % del consumo)`, 'Confirmar los pedidos en curso y registrar cada entrada el mismo día.']);
-  hall.push(['Fórmula de IVA de OSPOS (costo × 0,81 en lugar de costo ÷ 1,19)', `+$ ${_igM(ivaF)} M en inventario`, 'Corregir el cálculo del precio sin IVA en OSPOS.']);
+  hall.push(['Fórmula de IVA de OSPOS (costo × 0,81 en lugar de costo ÷ 1,19)', `$ ${_igM(ivaF)} M más de inventario`, 'Corregir el cálculo del precio sin IVA en OSPOS.']);
   if (n0) hall.push([`Insumos con existencia y precio $ 0 (${n0})`, 'Sin cuantificar (falta costo de compra)', 'Asignar el costo de compra en OSPOS.']);
   if (nSin) hall.push([`Inventario sin salidas en 60 días (${nSin} insumos)`, `$ ${_igM(vSin)} M`, 'Revisar obsolescencia o deterioro y decidir uso o baja.']);
   hall.push(['Régimen de IVA por confirmar', `Hasta +$ ${_igM(ivaR)} M (incluye los $ ${_igM(ivaF)} M de la fórmula de IVA)`, 'Confirmar con contabilidad si el IVA pagado es mayor valor del costo.']);
